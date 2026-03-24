@@ -38,6 +38,8 @@ def row_to_order(row: sqlite3.Row) -> dict:
         "items": row["items"],
         "total": row["total"],
         "payment_method": row["payment_method"],
+        "product_names": row["product_names"] if "product_names" in row.keys() else None,
+        "product_categories": row["product_categories"] if "product_categories" in row.keys() else None,
         "status": row["status"],
         "created_at": row["created_at"],
     }

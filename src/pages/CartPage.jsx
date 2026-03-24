@@ -52,12 +52,17 @@ export function CartPage() {
     setError("");
 
     try {
+      const productNames = cartItems.map(item => item.name).join(", ");
+      const productCategories = Array.from(new Set(cartItems.map(item => item.category || "Groceries"))).join(", ");
+
       await catalogService.createOrder({
         customer: formData.customer,
         location: formData.location,
         items: totalItems,
         total: totalPrice,
-        payment_method: formData.paymentMethod
+        payment_method: formData.paymentMethod,
+        product_names: productNames,
+        product_categories: productCategories
       });
       setSuccess(true);
       clearCart();

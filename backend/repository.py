@@ -155,7 +155,7 @@ def list_orders() -> list[sqlite3.Row]:
     try:
         return connection.execute(
             """
-            SELECT id, customer, location, items, total, payment_method, status, created_at
+            SELECT id, customer, location, items, total, payment_method, product_names, product_categories, status, created_at
             FROM orders
             ORDER BY created_at DESC, id DESC
             """
@@ -177,7 +177,7 @@ def update_order_status_record(order_id: int, status: str) -> sqlite3.Row | None
             connection.commit()
             return connection.execute(
                 """
-                SELECT id, customer, location, items, total, payment_method, status, created_at
+                SELECT id, customer, location, items, total, payment_method, product_names, product_categories, status, created_at
                 FROM orders
                 WHERE id = ?
                 """,
@@ -195,8 +195,8 @@ def create_order_record(payload: dict) -> sqlite3.Row:
         try:
             cursor = connection.execute(
                 """
-                INSERT INTO orders (customer, location, items, total, payment_method, status, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO orders (customer, location, items, total, payment_method, product_names, product_categories, status, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     payload["customer"],
@@ -204,6 +204,8 @@ def create_order_record(payload: dict) -> sqlite3.Row:
                     payload["items"],
                     payload["total"],
                     payload.get("payment_method", "cod"),
+                    payload.get("product_names"),
+                    payload.get("product_categories"),
                     "processing",
                     datetime.now(timezone.utc).isoformat(),
                 ),
@@ -211,7 +213,7 @@ def create_order_record(payload: dict) -> sqlite3.Row:
             connection.commit()
             return connection.execute(
                 """
-                SELECT id, customer, location, items, total, payment_method, status, created_at
+                SELECT id, customer, location, items, total, payment_method, product_names, product_categories, status, created_at
                 FROM orders
                 WHERE id = ?
                 """,
@@ -239,7 +241,7 @@ def get_dashboard_summary() -> tuple[sqlite3.Row, list[sqlite3.Row], list[sqlite
         ).fetchall()
         recent_orders = connection.execute(
             """
-            SELECT id, customer, location, items, total, payment_method, status, created_at
+            SELECT id, customer, location, items, total, payment_method, product_names, product_categories, status, created_at
             FROM orders
             ORDER BY created_at DESC, id DESC
             LIMIT 3

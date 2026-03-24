@@ -32,6 +32,8 @@ class OrderCreate(BaseModel):
     items: int = Field(gt=0)
     total: float = Field(gt=0)
     payment_method: Literal["cod", "online"] = "cod"
+    product_names: str | None = None
+    product_categories: str | None = None
 
 
 class Order(OrderCreate):

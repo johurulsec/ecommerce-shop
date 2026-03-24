@@ -52,6 +52,8 @@ def initialize_database() -> None:
                     status TEXT NOT NULL CHECK (
                         status IN ('processing', 'confirmed', 'out_for_delivery', 'delivered', 'cancelled')
                     ),
+                    product_names TEXT,
+                    product_categories TEXT,
                     created_at TEXT NOT NULL
                 );
                 """
@@ -78,7 +80,18 @@ def initialize_database() -> None:
                 connection.execute("ALTER TABLE orders ADD COLUMN payment_method TEXT DEFAULT 'cod'")
                 connection.commit()
             except sqlite3.OperationalError:
-                # Column likely already exists
+                pass
+
+            try:
+                connection.execute("ALTER TABLE orders ADD COLUMN product_names TEXT")
+                connection.commit()
+            except sqlite3.OperationalError:
+                pass
+
+            try:
+                connection.execute("ALTER TABLE orders ADD COLUMN product_categories TEXT")
+                connection.commit()
+            except sqlite3.OperationalError:
                 pass
         finally:
             connection.close()

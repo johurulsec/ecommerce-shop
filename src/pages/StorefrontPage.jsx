@@ -22,6 +22,7 @@ export function StorefrontPage() {
 
   useEffect(() => {
     let active = true;
+    let intervalId;
 
     async function loadProducts() {
       try {
@@ -38,9 +39,12 @@ export function StorefrontPage() {
     }
 
     loadProducts();
+    // Poll for new products every 5 seconds
+    intervalId = setInterval(loadProducts, 5000);
 
     return () => {
       active = false;
+      if (intervalId) clearInterval(intervalId);
     };
   }, []);
 
