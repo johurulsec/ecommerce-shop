@@ -1,0 +1,83 @@
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import {
+  AccountPromo,
+  CategorySection,
+  Hero,
+  OfferSection,
+  ProductSection,
+  PromoSection,
+  TestimonialSection
+} from "../components/storefront/StorefrontSections";
+import { featuredProducts } from "../data";
+import { useStorefrontAuth } from "../hooks/useStorefrontAuth";
+import { catalogService } from "../services/catalogService";
+
+export function StorefrontPage() {
+  const { currentUser } = useStorefrontAuth();
+  const [products, setProducts] = useState([]);
+  const [apiReady, setApiReady] = useState(false);
+  const [searchParams] = useSearchParams();
+  const searchQuery = (searchParams.get("q") || "").trim().toLowerCase();
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadProducts() {
+      try {
+        const productData = await catalogService.getProducts();
+        if (active) {
+          setProducts(productData);
+          setApiReady(true);
+        }
+      } catch {
+        if (active) {
+          setApiReady(false);
+        }
+      }
+    }
+
+    loadProducts();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const productSource = products.length ? products : featuredProducts;
+  const filteredProducts = useMemo(() => {
+    if (!searchQuery) {
+      return productSource;
+    }
+
+    return productSource.filter((product) => {
+      const searchableText = [
+        product.name,
+        product.category,
+        product.unit,
+        product.badge
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return searchableText.includes(searchQuery);
+    });
+  }, [productSource, searchQuery]);
+
+  return (
+    <main>
+      <Hero />
+      <AccountPromo currentUser={currentUser} />
+      <CategorySection />
+      <PromoSection />
+      <ProductSection
+        products={filteredProducts}
+        apiReady={apiReady}
+        searchQuery={searchQuery}
+      />
+      <OfferSection />
+      <TestimonialSection />
+    </main>
+  );
+}

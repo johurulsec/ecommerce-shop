@@ -1,0 +1,50 @@
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vscode/
+
+# Logs
+*.log
+frontend.err.log
+frontend.out.log
+backend/uvicorn.err.log
+backend/uvicorn.out.log
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.python-version
+.pytest_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# Database
+*.db
+backend/freshcart.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.project
+.pydevproject
+.settings/
+*.swp
+*.swo
