@@ -6,6 +6,7 @@ import { StorefrontAuthProvider } from "../context/StorefrontAuthContext";
 import { AdminPage } from "../pages/AdminPage";
 import { AuthPage } from "../pages/AuthPage";
 import { StorefrontPage } from "../pages/StorefrontPage";
+import { CartPage } from "../pages/CartPage";
 
 export function AppRouter() {
   return (
@@ -19,6 +20,7 @@ export function AppRouter() {
           }
         >
           <Route index element={<StorefrontPage />} />
+          <Route path="cart" element={<CartPage />} />
           <Route path="signin" element={<AuthPage audience="storefront" />} />
           <Route path="signup" element={<AuthPage audience="storefront" />} />
         </Route>

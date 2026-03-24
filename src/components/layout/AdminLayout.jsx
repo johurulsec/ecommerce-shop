@@ -36,41 +36,45 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="admin-shell">
-      <header className={`admin-header${isScrolled ? " is-compact" : ""}`}>
-        <div className="brand-block">
-          <div className="brand-mark">FC</div>
-          <div>
-            <p className="eyebrow">Control center</p>
-            <h1>FreshCart Admin</h1>
+    <>
+      <header className={`admin-header site-header${isScrolled ? " is-compact" : ""}`}>
+        <div className="header-inner">
+          <div className="brand-block">
+            <div className="brand-mark">FC</div>
+            <div>
+              <p className="eyebrow">Control center</p>
+              <h1>FreshCart Admin</h1>
+            </div>
+          </div>
+          <nav className="admin-nav nav-links">
+            <a href="#admin">Overview</a>
+            <a href="#admin-products">Products</a>
+            <a href="#admin-orders">Orders</a>
+            <Link to="/">Storefront</Link>
+          </nav>
+          <div className="header-actions">
+            {currentUser ? (
+              <span className="status-pill">
+                {currentUser.name}
+              </span>
+            ) : null}
+            {currentUser ? (
+              <button className="ghost-button" type="button" onClick={handleSignOut}>
+                Sign out
+              </button>
+            ) : (
+              <Link className="ghost-button header-link-button" to="/admin/signin">
+                Sign in
+              </Link>
+            )}
           </div>
         </div>
-        <nav className="admin-nav">
-          <a href="#admin">Overview</a>
-          <a href="#admin-products">Products</a>
-          <a href="#admin-orders">Orders</a>
-          <Link to="/">Storefront</Link>
-        </nav>
-        <div className="header-actions">
-          {currentUser ? (
-            <span className="status-pill">
-              {currentUser.name} ({currentUser.role})
-            </span>
-          ) : null}
-          {currentUser ? (
-            <button className="ghost-button" type="button" onClick={handleSignOut}>
-              Sign out
-            </button>
-          ) : (
-            <Link className="ghost-button header-link-button" to="/admin/signin">
-              Sign in
-            </Link>
-          )}
-        </div>
       </header>
-      <div className="admin-shell-body">
-        <Outlet />
+      <div className="admin-shell">
+        <div className="admin-shell-body">
+          <Outlet />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

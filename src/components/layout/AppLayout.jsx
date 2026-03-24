@@ -1,5 +1,6 @@
 import { Outlet, useNavigate } from "react-router-dom";
 import { useStorefrontAuth } from "../../hooks/useStorefrontAuth";
+import { CartProvider } from "../../context/CartContext";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 
@@ -13,10 +14,12 @@ export function AppLayout() {
   }
 
   return (
-    <div className="app-shell">
+    <CartProvider>
       <Header currentUser={currentUser} onSignOut={handleSignOut} />
-      <Outlet />
-      <Footer currentUser={currentUser} />
-    </div>
+      <div className="app-shell">
+        <Outlet />
+        <Footer currentUser={currentUser} />
+      </div>
+    </CartProvider>
   );
 }

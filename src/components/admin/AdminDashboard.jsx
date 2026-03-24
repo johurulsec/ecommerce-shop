@@ -208,6 +208,7 @@ export function AdminDashboard({
                 <th>Order ID</th>
                 <th>Customer</th>
                 <th>Location</th>
+                <th>Payment</th>
                 <th>Total</th>
                 <th>Status</th>
                 <th>Update</th>
@@ -217,10 +218,11 @@ export function AdminDashboard({
               {orders.map((order) => (
                 <tr key={order.id}>
                   <td>#{order.id}</td>
-                  <td>{order.customer}</td>
+                  <td>{order.customer || "Guest Customer"}</td>
                   <td>{order.location}</td>
+                  <td>{order.payment_method?.toUpperCase() || "COD"}</td>
                   <td>{formatCurrency(order.total)}</td>
-                  <td>{order.status.replaceAll("_", " ")}</td>
+                  <td style={{ textTransform: "capitalize" }}>{order.status.replaceAll("_", " ")}</td>
                   <td>
                     <select value={order.status} onChange={(event) => onOrderStatusChange(order.id, event.target.value)}>
                       <option value="processing">Processing</option>

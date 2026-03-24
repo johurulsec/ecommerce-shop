@@ -95,7 +95,6 @@ backend/
 - OAuth2 password flow is used for signin
 - JWT bearer tokens are stored in local storage on the frontend
 - Admin-only APIs are protected by role checks
-- Default admin: `admin@freshcart.local` / `admin12345`
 
 ## Database
 

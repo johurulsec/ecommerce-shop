@@ -155,7 +155,7 @@ def list_orders() -> list[sqlite3.Row]:
     try:
         return connection.execute(
             """
-            SELECT id, customer, location, items, total, status, created_at
+            SELECT id, customer, location, items, total, payment_method, status, created_at
             FROM orders
             ORDER BY created_at DESC, id DESC
             """
@@ -177,11 +177,45 @@ def update_order_status_record(order_id: int, status: str) -> sqlite3.Row | None
             connection.commit()
             return connection.execute(
                 """
-                SELECT id, customer, location, items, total, status, created_at
+                SELECT id, customer, location, items, total, payment_method, status, created_at
                 FROM orders
                 WHERE id = ?
                 """,
                 (order_id,),
+            ).fetchone()
+        finally:
+            connection.close()
+
+
+def create_order_record(payload: dict) -> sqlite3.Row:
+    from datetime import datetime, timezone
+
+    with db_lock:
+        connection = get_connection()
+        try:
+            cursor = connection.execute(
+                """
+                INSERT INTO orders (customer, location, items, total, payment_method, status, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    payload["customer"],
+                    payload["location"],
+                    payload["items"],
+                    payload["total"],
+                    payload.get("payment_method", "cod"),
+                    "processing",
+                    datetime.now(timezone.utc).isoformat(),
+                ),
+            )
+            connection.commit()
+            return connection.execute(
+                """
+                SELECT id, customer, location, items, total, payment_method, status, created_at
+                FROM orders
+                WHERE id = ?
+                """,
+                (cursor.lastrowid,),
             ).fetchone()
         finally:
             connection.close()
@@ -205,7 +239,7 @@ def get_dashboard_summary() -> tuple[sqlite3.Row, list[sqlite3.Row], list[sqlite
         ).fetchall()
         recent_orders = connection.execute(
             """
-            SELECT id, customer, location, items, total, status, created_at
+            SELECT id, customer, location, items, total, payment_method, status, created_at
             FROM orders
             ORDER BY created_at DESC, id DESC
             LIMIT 3

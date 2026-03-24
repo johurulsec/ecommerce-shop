@@ -37,6 +37,7 @@ def row_to_order(row: sqlite3.Row) -> dict:
         "location": row["location"],
         "items": row["items"],
         "total": row["total"],
+        "payment_method": row["payment_method"],
         "status": row["status"],
         "created_at": row["created_at"],
     }

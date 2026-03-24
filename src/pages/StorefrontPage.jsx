@@ -67,15 +67,23 @@ export function StorefrontPage() {
 
   return (
     <main>
-      <Hero />
-      <AccountPromo currentUser={currentUser} />
-      <CategorySection />
+      {searchQuery ? (
+        <ProductSection
+          products={filteredProducts}
+          apiReady={apiReady}
+          searchQuery={searchQuery}
+        />
+      ) : (
+        <>
+          <Hero />
+          <ProductSection
+            products={filteredProducts}
+            apiReady={apiReady}
+            searchQuery={searchQuery}
+          />
+        </>
+      )}
       <PromoSection />
-      <ProductSection
-        products={filteredProducts}
-        apiReady={apiReady}
-        searchQuery={searchQuery}
-      />
       <OfferSection />
       <TestimonialSection />
     </main>

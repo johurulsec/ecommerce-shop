@@ -26,6 +26,20 @@ class OrderStatusUpdate(BaseModel):
     status: Literal["processing", "confirmed", "out_for_delivery", "delivered", "cancelled"]
 
 
+class OrderCreate(BaseModel):
+    customer: str = Field(min_length=2, max_length=120)
+    location: str = Field(min_length=5, max_length=250)
+    items: int = Field(gt=0)
+    total: float = Field(gt=0)
+    payment_method: Literal["cod", "online"] = "cod"
+
+
+class Order(OrderCreate):
+    id: int
+    status: str
+    created_at: str
+
+
 class UserSignup(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     email: str = Field(min_length=5, max_length=120)

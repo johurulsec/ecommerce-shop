@@ -66,7 +66,6 @@ export function AuthCard({ audience, mode, form, onChange, onSubmit, busy, error
             {switchLabel}
           </Link>
         </div>
-        <p className="auth-hint">Demo admin: admin@freshcart.local / admin12345</p>
       </section>
     </main>
   );

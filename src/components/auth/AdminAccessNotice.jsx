@@ -21,7 +21,6 @@ export function AdminAccessNotice({ currentUser }) {
             Back to storefront
           </Link>
         </div>
-        <p className="auth-hint">Demo admin: admin@freshcart.local / admin12345</p>
       </section>
     </main>
   );

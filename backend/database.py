@@ -48,6 +48,7 @@ def initialize_database() -> None:
                     location TEXT NOT NULL,
                     items INTEGER NOT NULL,
                     total REAL NOT NULL,
+                    payment_method TEXT NOT NULL CHECK (payment_method IN ('cod', 'online')),
                     status TEXT NOT NULL CHECK (
                         status IN ('processing', 'confirmed', 'out_for_delivery', 'delivered', 'cancelled')
                     ),
@@ -71,5 +72,13 @@ def initialize_database() -> None:
                     ),
                 )
                 connection.commit()
+
+            # Migrations
+            try:
+                connection.execute("ALTER TABLE orders ADD COLUMN payment_method TEXT DEFAULT 'cod'")
+                connection.commit()
+            except sqlite3.OperationalError:
+                # Column likely already exists
+                pass
         finally:
             connection.close()

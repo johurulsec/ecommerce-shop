@@ -7,6 +7,7 @@ import {
   testimonials
 } from "../../data";
 import { formatCurrency } from "../../utils/format";
+import { useCart } from "../../context/CartContext";
 
 export function Hero() {
   return (
@@ -112,6 +113,8 @@ export function PromoSection() {
 }
 
 export function ProductSection({ products, apiReady, searchQuery }) {
+  const { addToCart } = useCart();
+
   return (
     <section className="section" id="deals">
       <div className="section-heading">
@@ -146,7 +149,12 @@ export function ProductSection({ products, apiReady, searchQuery }) {
                   <strong>{formatCurrency(product.price)}</strong>
                   <span>{formatCurrency(product.old_price || product.oldPrice)}</span>
                 </div>
-                <button className="solid-button wide-button">Add to cart</button>
+                <button
+                  className="solid-button wide-button"
+                  onClick={() => addToCart(product)}
+                >
+                  Add to cart
+                </button>
               </div>
             </article>
           ))}
